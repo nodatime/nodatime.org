@@ -34,10 +34,6 @@ rm -rf $ROOT/src/NodaTime.Web/bin/Release
 dotnet build -nologo -clp:NoSummary -v quiet -c Release $ROOT/src/NodaTime.Web
 dotnet publish -nologo -clp:NoSummary -v quiet -c Release $ROOT/src/NodaTime.Web
 
-# Fix up blazor.config to work in Unix
-# (Blazor is currently disabled.)
-# sed -i 's/\\/\//g' $WEB_DIR/NodaTime.Web.Blazor.blazor.config
-
 # Run a smoke test to check it still works, but without using GCS
 # Skip this if we don't have API docs.
 if [[ "$skip_api_build" != "true" ]]
