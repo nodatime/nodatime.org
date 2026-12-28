@@ -24,14 +24,14 @@ namespace SnippetExtractor
             // Force System.Collections.Immutable to be deployed
             ImmutableStack.Create<int>();
             
-            if (args.Length != 3)
+            if (args.Length != 4)
             {
-                Console.WriteLine("Arguments: <project file> <output directory>");
+                Console.WriteLine("Arguments: <solution file> <project file> <target framework> <output directory>");
                 return 1;
             }
             try
             {
-                ProcessSnippets(args[0], args[1], args[2]).GetAwaiter().GetResult();
+                ProcessSnippets(args[0], args[1], args[2], args[3]).GetAwaiter().GetResult();
                 return 0;
             }
             catch (AggregateException e)
@@ -55,12 +55,12 @@ namespace SnippetExtractor
             }
         }
 
-        private static async Task ProcessSnippets(string solutionFile, string projectName, string outputDirectory)
+        private static async Task ProcessSnippets(string solutionFile, string projectName, string framework, string outputDirectory)
         {
             // Make sure snippets run in an invariant culture.
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
             
-            var project = await LoadProjectAsync(solutionFile, projectName);
+            var project = await LoadProjectAsync(solutionFile, projectName, framework);
             var sourceSnippets = await LoadSnippetsAsync(project);
             var rewriter = new SnippetRewriter(project);
             using (var writer = File.CreateText(Path.Combine(outputDirectory, "snippets.md")))
@@ -76,11 +76,11 @@ namespace SnippetExtractor
             }
         }
 
-        private static async Task<Project> LoadProjectAsync(string solutionFile, string projectName)
+        private static async Task<Project> LoadProjectAsync(string solutionFile, string projectName, string framework)
         {
             var workspace = MSBuildWorkspace.Create();
             var solution = await workspace.OpenSolutionAsync(solutionFile);
-            var project = solution.Projects.Single(p => p.Name == projectName);
+            var project = solution.Projects.Single(p => p.Name == projectName || p.Name == $"{projectName}({framework})");
             Console.WriteLine("Compiling the project");
             var compilation = await project.GetCompilationAsync();
             compilation.CheckSuccessful();
