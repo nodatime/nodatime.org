@@ -85,7 +85,7 @@ dotnet run --project ReleaseDiffGenerator -- tmp/metadata/NodaTime
 dotnet run --project DocfxAnnotationGenerator -- tmp/metadata/*
 
 # Extract snippets from NodaTime.Demo (unstable only, for now)
-dotnet publish -nologo -clp:NoSummary -c Debug -v quiet ../../nodatime/src/NodaTime.Demo
+dotnet publish -nologo -clp:NoSummary -f net10.0 -c Debug -v quiet ../../nodatime/src/NodaTime.Demo
 dotnet run --project SnippetExtractor -- ../../nodatime/src/NodaTime.slnx NodaTime.Demo tmp/metadata/NodaTime/unstable/overwrite
 
 # Reorganize the files to suit docfx build
