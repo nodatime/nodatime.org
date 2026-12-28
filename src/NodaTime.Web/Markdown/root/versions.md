@@ -53,6 +53,15 @@ User-visible changes from 1.0.0-beta1 onwards. See the
 [project repository](https://github.com/nodatime/nodatime) for more
 details.
 
+## 3.3.9, released 2026-12-28 with tzdb 2026f
+
+Corrects .NET 11 time zone data for Windows time zone IDs - see [issue 1938].
+
+## 3.3.8, released 2026-12-28 with tzdb 2026f
+
+This was accidentally an equivalent release 3.3.7. It was intended
+to have the patched code which is actually in 3.3.9.
+
 ## 3.3.7, released 2026-10-28 with tzdb 2026f
 
 This patch release simply updates the built-in TZDB time
